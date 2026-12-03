@@ -1,0 +1,10 @@
+{
+  "name": "focus-windows",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs"
+  },
+  "description": "A small Windows and Chromium study blocker prototype. No npm dependencies."
+}

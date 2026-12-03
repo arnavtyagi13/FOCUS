@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "Focus — study your way",
+  "version": "0.7.2",
+  "description": "Keep only your chosen apps, websites and pages available during study.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "webNavigation",
+    "declarativeNetRequest",
+    "nativeMessaging",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Focus"
+  },
+  "options_page": "setup.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "navigation-guard.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.js",
+        "style.css",
+        "lecture-panel.js",
+        "lecture.js",
+        "core.js",
+        "platforms.js",
+        "lecture-panel-style.js",
+        "allowed.html",
+        "allowed.js",
+        "allowlist.js",
+        "web-address.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx2Re8W1ceAG+NbcwhggmjxhlmZwF7I4pC/zQDHaF41YFS6VHwrFBvWuSI+9PvDIGkJY0lGA0EJqX/I7BfUfPiIVzc3bUw8aPRbUGJscZ2CeVu31VO+p2rbjWXrodqPMlyGdi0/LydbOz0fx1zVHGx7j2/c1+47+wwoiM6UuxYt2hS7qXBRwMhBh4a5sWe6zPCoDMu0I+bWCqndVb5JX+0WuW7ezPQFaXHnK8UAFCOZEp7dN7XkQaXyOP1ihiuFcbi83/CcGQ/wgBsfibzf2reoqFg35NnUn6yBrMO+fgz1wFK26gMBgaYAcCO0BRLyv+rNAC4NlM4uqWmF4UoUUSqQIDAQAB",
+  "commands": {
+    "toggle-focus-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F"
+      },
+      "description": "Hide or restore the focus panel",
+      "global": true
+    }
+  }
+}

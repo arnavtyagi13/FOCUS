@@ -1,0 +1,10 @@
+dist/
+.test-output/
+*.user
+/Focus.exe
+/Focus Desktop.exe
+/.focus-launch.json
+.env
+.env.*
+*.log
+node_modules/
